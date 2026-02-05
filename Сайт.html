@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игровой портал</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            transition: all 0.5s ease;
+        }
+
+        body.game-page {
+            background: linear-gradient(135deg, #87CEEB 0%, #1E90FF 100%);
+        }
+
+        body.boosters-page {
+            background: linear-gradient(135deg, #FFD700 0%, #FF8E53 100%);
+        }
+
+        body.admin-page {
+            background: linear-gradient(135deg, #333333 0%, #666666 100%);
+        }
+
+        body.library-page {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        .game-container {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 90%;
+        }
+
+        .boosters-container {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+        }
+
+        .admin-container {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+        }
+
+        .library-container {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #FFA500;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: bold;
+            width: 200px;
+            text-align: center;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .play-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #1E90FF;
+            transform: translateY(-3px);
+        }
+
+        .boosters-btn {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .boosters-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .library-btn {
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.4);
+        }
+
+        .library-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.6);
+        }
+
+        .admin-btn {
+            background: linear-gradient(45deg, #9C27B0, #673AB7);
+            color: white;
+            box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+            margin-top: 10px;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(156, 39, 176, 0.6);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .auth-btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 150px;
+            text-align: center;
+        }
+
+        .register-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .register-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .login-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .login-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            border: 2px solid white;
+        }
+
+        .user-info {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .diamonds-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .diamond-icon {
+            color: #4FC3F7;
+            text-shadow: 0 0 10px #4FC3F7;
+            font-size: 1.3em;
+        }
+
+        .diamonds-count {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #4FC3F7;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .diamonds-reward {
+            background: linear-gradient(45deg, #4FC3F7, #29B6F6);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 2px solid rgba(79, 195, 247, 0.5);
+            box-shadow: 0 0 20px rgba(79, 195, 247, 0.3);
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px rgba(79, 195, 247, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(79, 195, 247, 0.6); }
+            100% { box-shadow: 0 0 20px rgba(79, 195, 247, 0.3); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .close {
+            color: white;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #FF6B6B;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FF6B6B;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .form-footer a {
+            color: #FF6B6B;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .level-selector {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .level-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+
+        .level-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            padding: 15px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 150px;
+        }
+
+        .level-easy {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .level-medium {
+            background: linear-gradient(45deg, #FF9800, #FFB74D);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+        }
+
+        .level-hard {
+            background: linear-gradient(45deg, #F44336, #EF5350);
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        .level-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .level-btn.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .level-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 0.9em;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #FFD700;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .memory-game {
+            display: grid;
+            gap: 12px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+
+        .memory-game.easy {
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .memory-game.medium {
+            grid-template-columns: repeat(6, 1fr);
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .memory-game.hard {
+            grid-template-columns: repeat(8, 1fr);
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .memory-card {
+            height: 100px;
+            background: linear-gradient(135deg, #4A00E0, #8E2DE2);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .memory-game.easy .memory-card {
+            height: 120px;
+        }
+
+        .memory-game.medium .memory-card {
+            height: 90px;
+        }
+
+        .memory-game.hard .memory-card {
+            height: 70px;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            cursor: default;
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #4A00E0, #8E2DE2);
+            transform: rotateY(180deg);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .memory-game.easy .card-front,
+        .memory-game.easy .card-back {
+            font-size: 2.5em;
+        }
+
+        .memory-game.medium .card-front,
+        .memory-game.medium .card-back {
+            font-size: 2em;
+        }
+
+        .memory-game.hard .card-front,
+        .memory-game.hard .card-back {
+            font-size: 1.5em;
+        }
+
+        .game-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 1001;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            min-width: 400px;
+        }
+
+        .message-title {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+
+        .message-text {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .close-message {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .close-message:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .game-instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .instructions-title {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+
+        .instructions-list {
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        .instructions-list li {
+            margin-bottom: 8px;
+        }
+
+        .current-level {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            margin-left: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .level-easy-badge {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+        }
+
+        .level-medium-badge {
+            background: linear-gradient(45deg, #FF9800, #FFB74D);
+        }
+
+        .level-hard-badge {
+            background: linear-gradient(45deg, #F44336, #EF5350);
+        }
+
+        @keyframes flip {
+            0% { transform: rotateY(0); }
+            100% { transform: rotateY(180deg); }
+        }
+
+        @keyframes match {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .memory-card.matched {
+            animation: match 0.5s ease;
+        }
+
+        .abilities-container {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .ability-btn {
+            padding: 15px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 200px;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ability-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .ability-btn:not(:disabled):hover {
+            transform: translateY(-3px);
+        }
+
+        .ability-hammer {
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.4);
+        }
+
+        .ability-time-freeze {
+            background: linear-gradient(45deg, #4FC3F7, #29B6F6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 195, 247, 0.4);
+        }
+
+        .ability-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #FF6B6B;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .ability-duration {
+            font-size: 0.8em;
+            opacity: 0.9;
+        }
+
+        .booster-box {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            background: linear-gradient(45deg, #FFD700, #FF6B6B, #4FC3F7);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: boxGlow 2s infinite;
+        }
+
+        @keyframes boxGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: 0 10px 50px rgba(255, 215, 0, 0.6); }
+        }
+
+        .booster-box:hover {
+            transform: scale(1.05);
+            animation: boxShake 0.5s ease;
+        }
+
+        @keyframes boxShake {
+            0%, 100% { transform: scale(1.05) rotate(0deg); }
+            25% { transform: scale(1.05) rotate(-5deg); }
+            75% { transform: scale(1.05) rotate(5deg); }
+        }
+
+        .box-content {
+            font-size: 4em;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .box-price {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .booster-list {
+            margin-top: 30px;
+        }
+
+        .booster-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .booster-icon {
+            font-size: 2.5em;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .booster-info {
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .booster-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        .booster-description {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .booster-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2em;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .booster-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #FFD700, #FF8E53);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 1001;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            min-width: 400px;
+        }
+
+        .booster-message-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #FFF;
+        }
+
+        .booster-message-icon {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .ability-active {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ability-active::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes abilityUsed {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .ability-used {
+            animation: abilityUsed 0.5s ease;
+        }
+
+        .time-frozen {
+            animation: timeFreeze 1s infinite;
+            color: #4FC3F7 !important;
+        }
+
+        @keyframes timeFreeze {
+            0%, 100% { text-shadow: 0 0 10px rgba(79, 195, 247, 0.7); }
+            50% { text-shadow: 0 0 20px rgba(79, 195, 247, 1); }
+        }
+
+        .admin-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .admin-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .admin-control-btn {
+            padding: 12px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 200px;
+        }
+
+        .admin-add-diamonds {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+        }
+
+        .admin-add-boosters {
+            background: linear-gradient(45deg, #FF9800, #FFB74D);
+            color: white;
+        }
+
+        .admin-infinite-boosters {
+            background: linear-gradient(45deg, #9C27B0, #673AB7);
+            color: white;
+        }
+
+        .admin-control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .admin-stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .admin-stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #FFD700;
+            margin: 10px 0;
+        }
+
+        .special-user-badge {
+            background: linear-gradient(45deg, #FF0000, #FF6B6B);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8em;
+            margin-left: 10px;
+            animation: specialGlow 2s infinite;
+        }
+
+        @keyframes specialGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 0, 0, 1); }
+        }
+
+        .library-shelves {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .shelf {
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 3px solid #5D4037;
+        }
+
+        .shelf::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(45deg, #5D4037, #795548);
+            border-radius: 5px;
+            z-index: 1;
+        }
+
+        .shelf-title {
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            background: #5D4037;
+            color: #FFD700;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            z-index: 2;
+            border: 2px solid #FFD700;
+        }
+
+        .books-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .book {
+            width: 120px;
+            height: 180px;
+            background: linear-gradient(45deg, #2E7D32, #4CAF50);
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 2px solid #1B5E20;
+        }
+
+        .book:hover {
+            transform: translateY(-10px) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .book.purchased {
+            background: linear-gradient(45deg, #1565C0, #1976D2);
+            border-color: #0D47A1;
+        }
+
+        .book.locked {
+            background: linear-gradient(45deg, #424242, #616161);
+            border-color: #212121;
+            cursor: not-allowed;
+        }
+
+        .book.locked:hover {
+            transform: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-title {
+            font-size: 0.9em;
+            font-weight: bold;
+            text-align: center;
+            padding: 0 5px;
+            margin-bottom: 5px;
+        }
+
+        .book-price {
+            position: absolute;
+            bottom: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .book-spine {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 15px;
+            background: linear-gradient(45deg, #1B5E20, #2E7D32);
+            border-right: 2px solid #0D5302;
+        }
+
+        .book.purchased .book-spine {
+            background: linear-gradient(45deg, #0D47A1, #1565C0);
+            border-right-color: #003C8F;
+        }
+
+        .book.locked .book-spine {
+            background: linear-gradient(45deg, #212121, #424242);
+            border-right-color: #000;
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #FFD700;
+            color: #333;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8em;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .library-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .library-stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            min-width: 150px;
+        }
+
+        .library-stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #FFD700;
+            margin: 5px 0;
+        }
+
+        .library-stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @keyframes bookPurchase {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .book-purchased-animation {
+            animation: bookPurchase 0.5s ease;
+        }
+
+        .book-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 1001;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            min-width: 400px;
+        }
+
+        .book-message-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+
+        .book-message-icon {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .game-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .game-stats {
+                order: 1;
+            }
+
+            .game-controls {
+                order: 2;
+            }
+
+            .memory-game.medium {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .memory-game.hard {
+                grid-template-columns: repeat(6, 1fr);
+            }
+
+            .memory-game.medium .memory-card,
+            .memory-game.hard .memory-card {
+                height: 70px;
+            }
+
+            .abilities-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .ability-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .library-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .library-stat {
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .book {
+                width: 100px;
+                height: 150px;
+            }
+
+            .books-container {
+                gap: 15px;
+            }
+
+            .book-message,
+            .booster-message {
+                min-width: 90%;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .memory-game.easy,
+            .memory-game.medium,
+            .memory-game.hard {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .memory-game .memory-card {
+                height: 60px;
+            }
+
+            .level-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .level-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .book {
+                width: 80px;
+                height: 120px;
+            }
+
+            .book-icon {
+                font-size: 2em;
+            }
+
+            .book-title {
+                font-size: 0.7em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <div class="diamonds-display" id="mainDiamondsDisplay">
+            <span class="diamond-icon">💎</span>
+            <span class="diamonds-count" id="mainDiamondsCount">0</span>
+        </div>
+        <h1>🎮 Добро пожаловать!</h1>
+        <p>Приветствуем вас в нашем игровом мире! Откройте для себя увлекательные приключения и бросьте вызов своим навыкам.</p>
+
+        <div class="button-container">
+            <button class="btn play-btn" onclick="startGame()">🎯 Начать игру</button>
+            <button class="btn boosters-btn" onclick="openBoostersPage()">🎁 Открыть коробку</button>
+            <button class="btn library-btn" onclick="openLibraryPage()">📚 Библиотека</button>
+            
+            <button class="btn admin-btn" id="adminPanelBtn" onclick="openAdminPanel()" style="display: none;">👑 Админ-панель</button>
+            
+            <div class="auth-buttons" id="authButtons">
+                <button class="auth-btn login-btn" onclick="openLoginModal()">🔑 Войти</button>
+                <button class="auth-btn register-btn" onclick="openRegisterModal()">📝 Регистрация</button>
+            </div>
+            <div class="user-info" id="userInfo">
+                <h3>👋 Добро пожаловать, <span id="userName">Пользователь</span><span id="specialUserBadge" class="special-user-badge" style="display: none;">АДМИН</span>!</h3>
+                <p>Вы успешно вошли в систему</p>
+                <p>Ваши алмазы: <span class="diamond-icon">💎</span> <span id="userDiamonds">0</span></p>
+                <p>Ваши бустеры:
+                    <span id="userBoosters">0</span>
+                    <button class="logout-btn" onclick="openBoostersPage()" style="margin-left: 10px; padding: 5px 15px;">
+                        📦 Посмотреть
+                    </button>
+                </p>
+                <button class="logout-btn" onclick="logout()">🚪 Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container" id="gameContainer">
+        <div class="diamonds-display" id="gameDiamondsDisplay">
+            <span class="diamond-icon">💎</span>
+            <span class="diamonds-count" id="gameDiamondsCount">0</span>
+        </div>
+
+        <div class="abilities-container" id="abilitiesContainer">
+            <button class="ability-btn ability-hammer" id="hammerBtn" onclick="activateHammer()" disabled>
+                🔨 Молоток
+                <div class="ability-count" id="hammerCount">0</div>
+                <div class="ability-duration">Открывает пару карточки</div>
+            </button>
+
+            <button class="ability-btn ability-time-freeze" id="timeFreezeBtn" onclick="activateTimeFreeze()" disabled>
+                ⏱️ Заморозка
+                <div class="ability-count" id="timeFreezeCount">0</div>
+                <div class="ability-duration">Останавливает время на 20с</div>
+            </button>
+        </div>
+
+        <div class="game-header">
+            <div class="game-title">
+                <h2>🎴 Найди пару <span class="current-level" id="currentLevelBadge">Простой</span></h2>
+            </div>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Ходы</div>
+                    <div class="stat-value" id="moves">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Пары</div>
+                    <div class="stat-value" id="matches">0/8</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Время</div>
+                    <div class="stat-value" id="timer">0s</div>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button class="control-btn" onclick="restartGame()">🔄 Сброс</button>
+                <button class="control-btn" onclick="goBack()">← Назад</button>
+            </div>
+        </div>
+
+        <div class="level-selector" id="levelSelector">
+            <div class="level-title">🎚️ Выберите уровень сложности:</div>
+            <div class="level-buttons">
+                <button class="level-btn level-easy active" onclick="selectLevel('easy')">
+                    🟢 Простой<br>
+                    <small>4×4 (8 пар)</small><br>
+                    <small>Награда: 💎 3 алмаза</small>
+                </button>
+                <button class="level-btn level-medium" onclick="selectLevel('medium')">
+                    🟡 Нормальный<br>
+                    <small>6×6 (18 пар)</small><br>
+                    <small>Награда: 💎 5 алмазов</small>
+                </button>
+                <button class="level-btn level-hard" onclick="selectLevel('hard')">
+                    🔴 Сложный<br>
+                    <small>8×8 (32 пары)</small><br>
+                    <small>Награда: 💎 8 алмазов</small>
+                </button>
+            </div>
+            <div class="level-info" id="levelInfo">
+                <strong>Простой уровень:</strong> 16 карточек, 8 пар. Идеально для новичков! Награда: 3 алмаза.
+            </div>
+        </div>
+
+        <div class="memory-game easy" id="memoryGame">
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">🎯 Правила игры:</div>
+            <ul class="instructions-list">
+                <li>Найдите все пары одинаковых карточек</li>
+                <li>Нажмите на карточку, чтобы перевернуть её</li>
+                <li>Найдите две одинаковые карточки подряд</li>
+                <li>Старайтесь найти все пары за минимальное количество ходов</li>
+                <li>Чем выше уровень сложности, тем больше карточек и награда</li>
+                <li><strong>Награды:</strong> Простой - 3💎, Нормальный - 5💎, Сложный - 8💎</li>
+                <li><strong>Бустеры:</strong> Молоток открывает пару карточки, Заморозка останавливает время на 20 секунд</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="boosters-container" id="boostersContainer">
+        <button class="btn back-btn" onclick="closeBoostersPage()" style="position: absolute; top: 20px; left: 20px;">← Назад</button>
+
+        <h1>🎁 Волшебная коробка</h1>
+        <p>Откройте коробку за 20 алмазов и получите случайный бустер!</p>
+
+        <div class="booster-box" onclick="openBoosterBox()">
+            <div class="box-content">🎁</div>
+            <div class="box-price">💎 20</div>
+        </div>
+
+        <div class="booster-list" id="boostersList">
+            <h3>📦 Ваши бустеры</h3>
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">🎯 Как использовать бустеры:</div>
+            <ul class="instructions-list">
+                <li><strong>🔨 Молоток:</strong> Нажмите на кнопку молотка, затем на любую закрытую карточку, чтобы открыть её пару</li>
+                <li><strong>⏱️ Заморозка времени:</strong> Останавливает таймер на 20 секунд. Нажмите кнопку во время игры</li>
+                <li>Бустеры можно использовать только во время игры</li>
+                <li>Бустеры сохраняются между игровыми сессиями</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="library-container" id="libraryContainer">
+        <button class="btn back-btn" onclick="closeLibraryPage()" style="position: absolute; top: 20px; left: 20px;">← Назад</button>
+
+        <h1>📚 Игровая библиотека</h1>
+        <p>Коллекционируйте уникальные книги! Каждая книга стоит 30 алмазов.</p>
+
+        <div class="library-stats">
+            <div class="library-stat">
+                <div class="library-stat-label">Всего книг</div>
+                <div class="library-stat-value" id="totalBooksCount">0/12</div>
+            </div>
+            <div class="library-stat">
+                <div class="library-stat-label">Куплено</div>
+                <div class="library-stat-value" id="purchasedBooksCount">0</div>
+            </div>
+            <div class="library-stat">
+                <div class="library-stat-label">Заблокировано</div>
+                <div class="library-stat-value" id="lockedBooksCount">12</div>
+            </div>
+        </div>
+
+        <div class="library-shelves" id="libraryShelves">
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">📖 О библиотеке:</div>
+            <ul class="instructions-list">
+                <li>Каждая книга стоит 30 алмазов 💎</li>
+                <li>Купленные книги открываются для чтения</li>
+                <li>Коллекционируйте все книги для получения достижений</li>
+                <li>Книги сохраняются в вашей коллекции навсегда</li>
+                <li><strong>Особые книги:</strong> Некоторые книги могут давать бонусы в игре</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="admin-container" id="adminContainer">
+        <button class="btn back-btn" onclick="closeAdminPanel()" style="position: absolute; top: 20px; left: 20px;">← Назад</button>
+
+        <h1>👑 Админ-панель</h1>
+        <p>Добро пожаловать в панель администратора! Здесь вы можете управлять игровыми ресурсами.</p>
+
+        <div class="admin-section">
+            <h2>🎮 Управление игрой</h2>
+            <div class="admin-controls">
+                <button class="admin-control-btn admin-add-diamonds" onclick="addAdminDiamonds(100)">
+                    💎 Добавить 100 алмазов
+                </button>
+                <button class="admin-control-btn admin-add-boosters" onclick="addAdminBoosters(10)">
+                    📦 Добавить 10 бустеров каждого типа
+                </button>
+                <button class="admin-control-btn admin-infinite-boosters" onclick="activateInfiniteBoosters()">
+                    ∞ Активировать бесконечные бустеры
+                </button>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h2>📚 Управление библиотекой</h2>
+            <div class="admin-controls">
+                <button class="admin-control-btn admin-add-diamonds" onclick="addAllBooks()">
+                    📖 Купить все книги бесплатно
+                </button>
+                <button class="admin-control-btn admin-add-boosters" onclick="resetBooks()">
+                    🔄 Сбросить коллекцию книг
+                </button>
+                <button class="admin-control-btn admin-infinite-boosters" onclick="addAdminDiamonds(300)">
+                    💎 Добавить 300 алмазов (для 10 книг)
+                </button>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h2>📊 Статистика</h2>
+            <div class="admin-stats">
+                <div class="admin-stat-item">
+                    <div>Алмазы</div>
+                    <div class="admin-stat-value" id="adminDiamonds">0</div>
+                </div>
+                <div class="admin-stat-item">
+                    <div>Молотки</div>
+                    <div class="admin-stat-value" id="adminHammers">0</div>
+                </div>
+                <div class="admin-stat-item">
+                    <div>Заморозки</div>
+                    <div class="admin-stat-value" id="adminFreezes">0</div>
+                </div>
+                <div class="admin-stat-item">
+                    <div>Книги</div>
+                    <div class="admin-stat-value" id="adminBooks">0/12</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">ℹ️ Информация:</div>
+            <ul class="instructions-list">
+                <li>Вы являетесь администратором системы</li>
+                <li>Все изменения сохраняются автоматически</li>
+                <li>Бесконечные бустеры: бустеры не тратятся при использовании</li>
+                <li>Режим читов: отключает ограничение по времени и дает бонусы</li>
+                <li><strong>Специальный пользователь:</strong> dtol2402@gmail.com получает бесконечные бустеры автоматически</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="game-message" id="winMessage">
+        <div class="message-title">🎉 Поздравляем!</div>
+        <div class="message-text">
+            Вы нашли все пары за <span id="finalMoves">0</span> ходов за <span id="finalTime">0</span> секунд!<br>
+            Уровень: <span id="finalLevel">Простой</span><br>
+            <span id="finalRating">⭐ Отличный результат!</span><br><br>
+
+            <div class="diamonds-reward" id="diamondsReward">
+                <strong>🎁 Награда за уровень:</strong><br>
+                <span style="font-size: 2em;">💎 +<span id="rewardAmount">3</span> алмаза!</span>
+            </div>
+        </div>
+        <button class="close-message" onclick="closeWinMessage()">Новая игра</button>
+    </div>
+
+    <div class="booster-message" id="boosterMessage">
+        <div class="booster-message-title" id="boosterMessageTitle"></div>
+        <div class="booster-message-icon" id="boosterMessageIcon"></div>
+        <div class="message-text" id="boosterMessageText"></div>
+        <button class="close-message" onclick="closeBoosterMessage()">Отлично!</button>
+    </div>
+
+    <div class="book-message" id="bookMessage">
+        <div class="book-message-title" id="bookMessageTitle"></div>
+        <div class="book-message-icon" id="bookMessageIcon"></div>
+        <div class="message-text" id="bookMessageText"></div>
+        <button class="close-message" onclick="closeBookMessage()">Отлично!</button>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>📝 Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUsername">Имя пользователя:</label>
+                    <input type="text" id="regUsername" name="username" required placeholder="Введите имя пользователя">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email:</label>
+                    <input type="email" id="regEmail" name="email" required placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль:</label>
+                    <input type="password" id="regPassword" name="password" required placeholder="Введите пароль">
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Подтвердите пароль:</label>
+                    <input type="password" id="regConfirmPassword" name="confirmPassword" required placeholder="Повторите пароль">
+                </div>
+                <button type="submit" class="submit-btn">Зарегистрироваться</button>
+            </form>
+            <div class="form-footer">
+                Уже есть аккаунт? <a onclick="switchToLogin()">Войти</a>
+            </div>
+            <div id="registerSuccess" class="success-message">
+                Регистрация успешна! Добро пожаловать!
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>🔑 Вход в аккаунт</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль:</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="Введите пароль">
+                </div>
+                <button type="submit" class="submit-btn">Войти</button>
+            </form>
+            <div class="form-footer">
+                Нет аккаунта? <a onclick="switchToRegister()">Зарегистрироваться</a>
+            </div>
+            <div id="loginSuccess" class="success-message">
+                Вход выполнен успешно! Добро пожаловать обратно!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const registerModal = document.getElementById('registerModal');
+        const loginModal = document.getElementById('loginModal');
+        const registerForm = document.getElementById('registerForm');
+        const loginForm = document.getElementById('loginForm');
+        const registerSuccess = document.getElementById('registerSuccess');
+        const loginSuccess = document.getElementById('loginSuccess');
+        const authButtons = document.getElementById('authButtons');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userDiamonds = document.getElementById('userDiamonds');
+        const mainContainer = document.getElementById('mainContainer');
+        const gameContainer = document.getElementById('gameContainer');
+        const boostersContainer = document.getElementById('boostersContainer');
+        const libraryContainer = document.getElementById('libraryContainer');
+        const adminContainer = document.getElementById('adminContainer');
+        const adminPanelBtn = document.getElementById('adminPanelBtn');
+        const specialUserBadge = document.getElementById('specialUserBadge');
+        const memoryGame = document.getElementById('memoryGame');
+        const movesDisplay = document.getElementById('moves');
+        const matchesDisplay = document.getElementById('matches');
+        const timerDisplay = document.getElementById('timer');
+        const winMessage = document.getElementById('winMessage');
+        const finalMoves = document.getElementById('finalMoves');
+        const finalTime = document.getElementById('finalTime');
+        const finalLevel = document.getElementById('finalLevel');
+        const finalRating = document.getElementById('finalRating');
+        const levelInfo = document.getElementById('levelInfo');
+        const currentLevelBadge = document.getElementById('currentLevelBadge');
+        const rewardAmount = document.getElementById('rewardAmount');
+        const mainDiamondsCount = document.getElementById('mainDiamondsCount');
+        const gameDiamondsCount = document.getElementById('gameDiamondsCount');
+        const boosterMessage = document.getElementById('boosterMessage');
+        const boosterMessageTitle = document.getElementById('boosterMessageTitle');
+        const boosterMessageIcon = document.getElementById('boosterMessageIcon');
+        const boosterMessageText = document.getElementById('boosterMessageText');
+        const bookMessage = document.getElementById('bookMessage');
+        const bookMessageTitle = document.getElementById('bookMessageTitle');
+        const bookMessageIcon = document.getElementById('bookMessageIcon');
+        const bookMessageText = document.getElementById('bookMessageText');
+        const hammerBtn = document.getElementById('hammerBtn');
+        const timeFreezeBtn = document.getElementById('timeFreezeBtn');
+        const hammerCount = document.getElementById('hammerCount');
+        const timeFreezeCount = document.getElementById('timeFreezeCount');
+        const adminDiamonds = document.getElementById('adminDiamonds');
+        const adminHammers = document.getElementById('adminHammers');
+        const adminFreezes = document.getElementById('adminFreezes');
+        const adminBooks = document.getElementById('adminBooks');
+        const libraryShelves = document.getElementById('libraryShelves');
+        const totalBooksCount = document.getElementById('totalBooksCount');
+        const purchasedBooksCount = document.getElementById('purchasedBooksCount');
+        const lockedBooksCount = document.getElementById('lockedBooksCount');
+
+        const levels = {
+            easy: {
+                name: "Простой",
+                rows: 4,
+                cols: 4,
+                pairs: 8,
+                timeLimit: 0,
+                reward: 3,
+                badgeClass: "level-easy-badge",
+                description: "16 карточек, 8 пар. Идеально для новичков! Награда: 3 алмаза."
+            },
+            medium: {
+                name: "Нормальный",
+                rows: 6,
+                cols: 6,
+                pairs: 18,
+                timeLimit: 180,
+                reward: 5,
+                badgeClass: "level-medium-badge",
+                description: "36 карточек, 18 пар. Для опытных игроков! Награда: 5 алмазов."
+            },
+            hard: {
+                name: "Сложный",
+                rows: 8,
+                cols: 8,
+                pairs: 32,
+                timeLimit: 300,
+                reward: 8,
+                badgeClass: "level-hard-badge",
+                description: "64 карточек, 32 пары. Для настоящих экспертов! Награда: 8 алмазов."
+            }
+        };
+
+        const books = [
+            { id: 1, title: "Тайны памяти", icon: "📕", color: "#2E7D32", shelf: "Научная фантастика", price: 30 },
+            { id: 2, title: "Алхимия чисел", icon: "📘", color: "#1565C0", shelf: "Научная фантастика", price: 30 },
+            { id: 3, title: "Код вселенной", icon: "📗", color: "#C2185B", shelf: "Научная фантастика", price: 30 },
+            { id: 4, title: "Загадки разума", icon: "📙", color: "#7B1FA2", shelf: "Психология", price: 30 },
+            { id: 5, title: "Искусство концентрации", icon: "📓", color: "#D32F2F", shelf: "Психология", price: 30 },
+            { id: 6, title: "Сила внимания", icon: "📔", color: "#F57C00", shelf: "Психология", price: 30 },
+            { id: 7, title: "Легенды игр", icon: "📒", color: "#00796B", shelf: "История игр", price: 30 },
+            { id: 8, title: "Эпоха пикселей", icon: "📚", color: "#388E3C", shelf: "История игр", price: 30 },
+            { id: 9, title: "Стратегии чемпионов", icon: "🔖", color: "#5D4037", shelf: "История игр", price: 30 },
+            { id: 10, title: "Мудрость Востока", icon: "📜", color: "#0288D1", shelf: "Философия", price: 30 },
+            { id: 11, title: "Секреты мастерства", icon: "🗂️", color: "#C2185B", shelf: "Философия", price: 30 },
+            { id: 12, title: "Путь воина", icon: "🏮", color: "#F57C00", shelf: "Философия", price: 30 }
+        ];
+
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let gameStarted = false;
+        let startTime;
+        let timerInterval;
+        let totalTime = 0;
+        let currentLevel = 'easy';
+        let diamonds = 0;
+
+        let boosters = {
+            hammer: 0,
+            timeFreeze: 0
+        };
+
+        let purchasedBooks = [];
+        let bookShelves = {};
+
+        let activeAbility = null;
+        let timeFreezeActive = false;
+        let timeFreezeEndTime = 0;
+        let infiniteBoosters = false;
+        let cheatMode = false;
+        let isAdmin = false;
+        const BOX_PRICE = 20;
+        const BOOK_PRICE = 30;
+        const ADMIN_EMAIL = "dtol2402@gmail.com";
+
+        const foodSymbols = [
+            '🍕', '🍔', '🌭', '🍟', '🍗', '🥩', '🍖', '🍤',
+            '🍣', '🍜', '🍝', '🍛', '🍚', '🍙', '🍘', '🍥',
+            '🥟', '🍱', '🍢', '🍡', '🍧', '🍨', '🍦', '🥧',
+            '🍰', '🎂', '🧁', '🍮', '🍭', '🍬', '🍫', '🍿',
+            '🍩', '🍪', '🥨', '🥐', '🍞', '🥖', '🥞', '🧇',
+            '🍳', '🥚', '🧀', '🥓', '🥪', '🌮', '🌯', '🥗',
+            '🥙', '🍔', '🍟', '🍕', '🥨', '🥯', '🥖', '🥐',
+            '🥞', '🧇', '🍗', '🍖', '🥩', '🥓', '🍤', '🦪',
+            '🍣', '🍱', '🥟', '🍙', '🍚', '🍛', '🍜', '🍝',
+            '🍠', '🥔', '🌽', '🥕', '🥦', '🥬', '🥒', '🍅',
+            '🥝', '🍓', '🍒', '🍎', '🍏', '🍐', '🍊', '🍋',
+            '🍌', '🍉', '🍇', '🍈', '🍑', '🍍', '🥭', '🥥',
+            '🥑', '🍆', '🥜', '🌰', '🍄', '🥯', '🧈', '🧂',
+            '🥛', '🍼', '☕', '🍵', '🥤', '🍶', '🍺', '🍻',
+            '🥂', '🍷', '🥃', '🍸', '🍹', '🍾', '🥄', '🍴',
+            '🥢', '🍽️', '🥣', '🥡', '🥧', '🍰', '🎂', '🧁',
+            '🍮', '🍭', '🍬', '🍫', '🍿', '🍩', '🍪', '🌰'
+        ];
+
+        function loadPlayerData() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                showUserInfo(user.username);
+
+                if (user.email === ADMIN_EMAIL) {
+                    isAdmin = true;
+                    specialUserBadge.style.display = 'inline-block';
+                    adminPanelBtn.style.display = 'block';
+                    
+                    infiniteBoosters = true;
+                    localStorage.setItem('infiniteBoosters', 'true');
+                }
+
+                let playerData = JSON.parse(localStorage.getItem('playerData')) || {};
+                if (playerData[user.email]) {
+                    diamonds = playerData[user.email].diamonds || 0;
+                }
+
+                let savedBoosters = localStorage.getItem('playerBoosters');
+                if (savedBoosters) {
+                    boosters = JSON.parse(savedBoosters);
+                }
+
+                let savedBooks = localStorage.getItem('purchasedBooks');
+                if (savedBooks) {
+                    purchasedBooks = JSON.parse(savedBooks);
+                }
+
+                const savedInfiniteBoosters = localStorage.getItem('infiniteBoosters');
+                if (savedInfiniteBoosters === 'true') {
+                    infiniteBoosters = true;
+                }
+
+                const savedCheatMode = localStorage.getItem('cheatMode');
+                if (savedCheatMode === 'true') {
+                    cheatMode = true;
+                }
+
+                updateDiamondsDisplay();
+                updateAbilityButtons();
+                updateAdminStats();
+                updateLibraryStats();
+            }
+        }
+
+        function savePlayerData() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                let playerData = JSON.parse(localStorage.getItem('playerData')) || {};
+
+                if (!playerData[user.email]) {
+                    playerData[user.email] = {};
+                }
+
+                playerData[user.email].diamonds = diamonds;
+                playerData[user.email].lastPlayed = new Date().toISOString();
+
+                localStorage.setItem('playerData', JSON.stringify(playerData));
+            }
+        }
+
+        function saveBoosters() {
+            localStorage.setItem('playerBoosters', JSON.stringify(boosters));
+        }
+
+        function saveBooks() {
+            localStorage.setItem('purchasedBooks', JSON.stringify(purchasedBooks));
+        }
+
+        function saveAdminSettings() {
+            localStorage.setItem('infiniteBoosters', infiniteBoosters.toString());
+            localStorage.setItem('cheatMode', cheatMode.toString());
+        }
+
+        function updateDiamondsDisplay() {
+            mainDiamondsCount.textContent = diamonds;
+            gameDiamondsCount.textContent = diamonds;
+            if (userInfo.style.display === 'block') {
+                userDiamonds.textContent = diamonds;
+            }
+        }
+
+        function addDiamonds(amount) {
+            diamonds += amount;
+            updateDiamondsDisplay();
+            savePlayerData();
+
+            const diamondIcon = document.createElement('div');
+            diamondIcon.textContent = '💎';
+            diamondIcon.style.position = 'fixed';
+            diamondIcon.style.fontSize = '2em';
+            diamondIcon.style.zIndex = '10000';
+            diamondIcon.style.animation = 'floatUp 1s ease-out forwards';
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatUp {
+                    0% { transform: translateY(0) scale(1); opacity: 1; }
+                    100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            diamondIcon.style.left = Math.random() * window.innerWidth + 'px';
+            diamondIcon.style.top = window.innerHeight - 50 + 'px';
+            document.body.appendChild(diamondIcon);
+
+            setTimeout(() => {
+                document.body.removeChild(diamondIcon);
+            }, 1000);
+
+            return diamonds;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPlayerData();
+
+            const savedLevel = localStorage.getItem('memoryGameLevel');
+            if (savedLevel && levels[savedLevel]) {
+                selectLevel(savedLevel, false);
+            }
+
+            initializeLibrary();
+        });
+
+        function startGame() {
+            document.body.classList.add('game-page');
+            document.body.classList.remove('boosters-page');
+            document.body.classList.remove('admin-page');
+            document.body.classList.remove('library-page');
+            mainContainer.style.display = 'none';
+            gameContainer.style.display = 'block';
+            boostersContainer.style.display = 'none';
+            adminContainer.style.display = 'none';
+            libraryContainer.style.display = 'none';
+            updateDiamondsDisplay();
+            updateAbilityButtons();
+            initGame();
+        }
+
+        function openBoostersPage() {
+            document.body.classList.add('boosters-page');
+            document.body.classList.remove('game-page');
+            document.body.classList.remove('admin-page');
+            document.body.classList.remove('library-page');
+            mainContainer.style.display = 'none';
+            gameContainer.style.display = 'none';
+            boostersContainer.style.display = 'block';
+            adminContainer.style.display = 'none';
+            libraryContainer.style.display = 'none';
+            updateBoostersList();
+        }
+
+        function openLibraryPage() {
+            document.body.classList.add('library-page');
+            document.body.classList.remove('game-page');
+            document.body.classList.remove('boosters-page');
+            document.body.classList.remove('admin-page');
+            mainContainer.style.display = 'none';
+            gameContainer.style.display = 'none';
+            boostersContainer.style.display = 'none';
+            adminContainer.style.display = 'none';
+            libraryContainer.style.display = 'block';
+            updateLibrary();
+        }
+
+        function closeLibraryPage() {
+            document.body.classList.remove('library-page');
+            libraryContainer.style.display = 'none';
+            mainContainer.style.display = 'block';
+        }
+
+        function openAdminPanel() {
+            if (!isAdmin) {
+                alert('Доступ только для администраторов!');
+                return;
+            }
+            
+            document.body.classList.add('admin-page');
+            document.body.classList.remove('game-page');
+            document.body.classList.remove('boosters-page');
+            document.body.classList.remove('library-page');
+            mainContainer.style.display = 'none';
+            gameContainer.style.display = 'none';
+            boostersContainer.style.display = 'none';
+            adminContainer.style.display = 'block';
+            libraryContainer.style.display = 'none';
+            updateAdminStats();
+        }
+
+        function closeAdminPanel() {
+            document.body.classList.remove('admin-page');
+            adminContainer.style.display = 'none';
+            mainContainer.style.display = 'block';
+        }
+
+        function openBoosterBox() {
+            if (diamonds < BOX_PRICE && !cheatMode) {
+                alert(`Недостаточно алмазов! Нужно ${BOX_PRICE}💎, у вас ${diamonds}💎`);
+                return;
+            }
+
+            if (!cheatMode && !confirm(`Открыть коробку за ${BOX_PRICE} алмазов?`)) {
+                return;
+            }
+
+            if (!cheatMode) {
+                diamonds -= BOX_PRICE;
+                updateDiamondsDisplay();
+                savePlayerData();
+            }
+
+            const random = Math.random();
+            let boosterType;
+
+            if (random < 0.6) {
+                boosterType = 'hammer';
+            } else {
+                boosterType = 'timeFreeze';
+            }
+
+            if (!infiniteBoosters) {
+                boosters[boosterType]++;
+                saveBoosters();
+            }
+            
+            updateBoostersList();
+            updateAbilityButtons();
+
+            showBoosterMessage(boosterType);
+        }
+
+        function showBoosterMessage(boosterType) {
+            const messages = {
+                hammer: {
+                    title: '🎉 Вы получили Молоток!',
+                    icon: '🔨',
+                    text: infiniteBoosters ? 'У вас бесконечные бустеры! Молоток не тратится при использовании.' : 'Теперь вы можете использовать молоток в игре, чтобы открывать пары карточек!'
+                },
+                timeFreeze: {
+                    title: '🎉 Вы получили Заморозку времени!',
+                    icon: '⏱️',
+                    text: infiniteBoosters ? 'У вас бесконечные бустеры! Заморозка не тратится при использовании.' : 'Теперь вы можете остановить время в игре на 20 секунд!'
+                }
+            };
+
+            const message = messages[boosterType];
+            boosterMessageTitle.textContent = message.title;
+            boosterMessageIcon.textContent = message.icon;
+            boosterMessageText.textContent = message.text;
+            boosterMessage.style.display = 'block';
+        }
+
+        function closeBoosterMessage() {
+            boosterMessage.style.display = 'none';
+        }
+
+        function updateBoostersList() {
+            const boostersList = document.getElementById('boostersList');
+            boostersList.innerHTML = '<h3>📦 Ваши бустеры</h3>';
+
+            for (const [booster, count] of Object.entries(boosters)) {
+                const boosterItem = document.createElement('div');
+                boosterItem.className = 'booster-item';
+
+                const boosterInfo = {
+                    hammer: { name: '🔨 Молоток', desc: 'Открывает пару карточки', icon: '🔨' },
+                    timeFreeze: { name: '⏱️ Заморозка времени', desc: 'Останавливает таймер на 20 секунд', icon: '⏱️' }
+                }[booster];
+
+                const displayCount = infiniteBoosters ? '∞' : count;
+
+                boosterItem.innerHTML = `
+                    <div class="booster-icon">${boosterInfo.icon}</div>
+                    <div class="booster-info">
+                        <div class="booster-name">${boosterInfo.name} ${infiniteBoosters ? '<span style="color:#FFD700">(∞)</span>' : ''}</div>
+                        <div class="booster-description">${boosterInfo.desc}</div>
+                    </div>
+                    <div class="booster-count">${displayCount} шт.</div>
+                `;
+
+                boostersList.appendChild(boosterItem);
+            }
+        }
+
+        function activateHammer() {
+            if ((boosters.hammer <= 0 && !infiniteBoosters) || activeAbility === 'hammer') {
+                return;
+            }
+
+            activeAbility = 'hammer';
+            hammerBtn.classList.add('ability-active');
+            timeFreezeBtn.disabled = true;
+
+            alert('🔨 Молоток активирован! Теперь нажмите на любую закрытую карточку, чтобы открыть её пару.');
+        }
+
+        function activateTimeFreeze() {
+            if ((boosters.timeFreeze <= 0 && !infiniteBoosters) || timeFreezeActive) {
+                return;
+            }
+
+            if (!infiniteBoosters) {
+                boosters.timeFreeze--;
+                saveBoosters();
+                updateAbilityButtons();
+            }
+
+            timeFreezeActive = true;
+            timeFreezeEndTime = Date.now() + 20000;
+
+            clearInterval(timerInterval);
+            timerDisplay.classList.add('time-frozen');
+
+            timeFreezeBtn.classList.add('ability-used');
+            setTimeout(() => {
+                timeFreezeBtn.classList.remove('ability-used');
+            }, 500);
+
+            const freezeInterval = setInterval(() => {
+                const timeLeft = Math.max(0, Math.ceil((timeFreezeEndTime - Date.now()) / 1000));
+
+                if (timeLeft <= 0) {
+                    clearInterval(freezeInterval);
+                    timeFreezeActive = false;
+                    timerDisplay.classList.remove('time-frozen');
+                    startGameTimer();
+                } else {
+                    timerDisplay.textContent = `${totalTime}s (❄️${timeLeft}s)`;
+                }
+            }, 1000);
+        }
+
+        function updateAbilityButtons() {
+            const hammerDisplay = infiniteBoosters ? '∞' : boosters.hammer;
+            const freezeDisplay = infiniteBoosters ? '∞' : boosters.timeFreeze;
+            
+            hammerCount.textContent = hammerDisplay;
+            timeFreezeCount.textContent = freezeDisplay;
+
+            if (infiniteBoosters) {
+                hammerBtn.disabled = false;
+                timeFreezeBtn.disabled = timeFreezeActive;
+            } else {
+                hammerBtn.disabled = boosters.hammer <= 0;
+                timeFreezeBtn.disabled = boosters.timeFreeze <= 0 || timeFreezeActive;
+            }
+
+            if (activeAbility === 'hammer') {
+                hammerBtn.classList.add('ability-active');
+                timeFreezeBtn.disabled = true;
+            } else {
+                hammerBtn.classList.remove('ability-active');
+            }
+        }
+
+        function selectLevel(level, init = true) {
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.level-${level}`).classList.add('active');
+
+            currentLevel = level;
+            levelInfo.innerHTML = `<strong>${levels[level].name} уровень:</strong> ${levels[level].description}`;
+
+            currentLevelBadge.textContent = levels[level].name;
+            currentLevelBadge.className = 'current-level ' + levels[level].badgeClass;
+
+            memoryGame.className = 'memory-game ' + level;
+
+            localStorage.setItem('memoryGameLevel', level);
+
+            if (init) {
+                initGame();
+            }
+        }
+
+        function initGame() {
+            activeAbility = null;
+            timeFreezeActive = false;
+            hammerBtn.classList.remove('ability-active');
+            timeFreezeBtn.classList.remove('ability-used');
+            timerDisplay.classList.remove('time-frozen');
+
+            memoryGame.innerHTML = '';
+            cards = [];
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            totalTime = 0;
+            gameStarted = false;
+
+            const levelConfig = levels[currentLevel];
+
+            movesDisplay.textContent = '0';
+            matchesDisplay.textContent = `0/${levelConfig.pairs}`;
+            timerDisplay.textContent = '0s';
+
+            clearInterval(timerInterval);
+
+            const neededSymbols = levelConfig.pairs;
+            const selectedSymbols = [];
+
+            for (let i = 0; i < neededSymbols; i++) {
+                const symbol = foodSymbols[i % foodSymbols.length];
+                selectedSymbols.push(symbol);
+            }
+
+            let gameSymbols = [];
+            selectedSymbols.forEach(symbol => {
+                gameSymbols.push(symbol);
+                gameSymbols.push(symbol);
+            });
+
+            const shuffledSymbols = [...gameSymbols].sort(() => Math.random() - 0.5);
+
+            shuffledSymbols.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.symbol = symbol;
+                card.dataset.index = index;
+
+                const cardFront = document.createElement('div');
+                cardFront.className = 'card-front';
+                cardFront.textContent = symbol;
+
+                const cardBack = document.createElement('div');
+                cardBack.className = 'card-back';
+                cardBack.textContent = '🍽️';
+
+                card.appendChild(cardFront);
+                card.appendChild(cardBack);
+                card.addEventListener('click', () => flipCard(card));
+
+                memoryGame.appendChild(card);
+                cards.push({
+                    element: card,
+                    symbol: symbol,
+                    flipped: false,
+                    matched: false
+                });
+            });
+
+            winMessage.style.display = 'none';
+            updateAbilityButtons();
+        }
+
+        function flipCard(cardElement) {
+            if (activeAbility === 'hammer') {
+                useHammer(cardElement);
+                return;
+            }
+
+            if (!gameStarted) {
+                startGameTimer();
+                gameStarted = true;
+            }
+
+            const cardIndex = parseInt(cardElement.dataset.index);
+            const card = cards[cardIndex];
+
+            if (card.flipped || card.matched || flippedCards.length === 2) {
+                return;
+            }
+
+            cardElement.classList.add('flipped');
+            card.flipped = true;
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                movesDisplay.textContent = moves;
+
+                const [card1, card2] = flippedCards;
+
+                if (card1.symbol === card2.symbol) {
+                    setTimeout(() => {
+                        card1.element.classList.add('matched');
+                        card2.element.classList.add('matched');
+                        card1.matched = true;
+                        card2.matched = true;
+                        matchedPairs++;
+                        matchesDisplay.textContent = `${matchedPairs}/${levels[currentLevel].pairs}`;
+                        flippedCards = [];
+
+                        if (matchedPairs === levels[currentLevel].pairs) {
+                            endGame();
+                        }
+                    }, 500);
+                } else {
+                    setTimeout(() => {
+                        card1.element.classList.remove('flipped');
+                        card2.element.classList.remove('flipped');
+                        card1.flipped = false;
+                        card2.flipped = false;
+                        flippedCards = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        function useHammer(cardElement) {
+            const cardIndex = parseInt(cardElement.dataset.index);
+            const card = cards[cardIndex];
+
+            if (card.flipped || card.matched) {
+                alert('Эта карточка уже открыта! Выберите другую.');
+                return;
+            }
+
+            if (!infiniteBoosters) {
+                boosters.hammer--;
+                saveBoosters();
+            }
+
+            cardElement.classList.add('flipped');
+            card.flipped = true;
+
+            const pairCard = cards.find(c =>
+                c.symbol === card.symbol &&
+                !c.matched &&
+                c.element !== cardElement
+            );
+
+            if (pairCard) {
+                setTimeout(() => {
+                    pairCard.element.classList.add('flipped');
+                    pairCard.flipped = true;
+
+                    setTimeout(() => {
+                        cardElement.classList.add('matched');
+                        pairCard.element.classList.add('matched');
+                        card.matched = true;
+                        pairCard.matched = true;
+                        matchedPairs++;
+                        matchesDisplay.textContent = `${matchedPairs}/${levels[currentLevel].pairs}`;
+
+                        if (matchedPairs === levels[currentLevel].pairs) {
+                            endGame();
+                        }
+                    }, 500);
+                }, 500);
+            } else {
+                alert('Не удалось найти пару для этой карточки!');
+                cardElement.classList.remove('flipped');
+                card.flipped = false;
+                
+                if (!infiniteBoosters) {
+                    boosters.hammer++;
+                    saveBoosters();
+                }
+            }
+
+            activeAbility = null;
+            updateAbilityButtons();
+
+            hammerBtn.classList.add('ability-used');
+            setTimeout(() => {
+                hammerBtn.classList.remove('ability-used');
+            }, 500);
+
+            moves++;
+            movesDisplay.textContent = moves;
+        }
+
+        function startGameTimer() {
+            if (timeFreezeActive) return;
+
+            startTime = Date.now();
+            timerInterval = setInterval(() => {
+                totalTime = Math.floor((Date.now() - startTime) / 1000);
+                timerDisplay.textContent = `${totalTime}s`;
+
+                if (!cheatMode) {
+                    const timeLimit = levels[currentLevel].timeLimit;
+                    if (timeLimit > 0 && totalTime >= timeLimit) {
+                        timeOut();
+                    }
+                }
+            }, 1000);
+        }
+
+        function timeOut() {
+            clearInterval(timerInterval);
+            alert(`Время вышло! Вы не успели найти все пары за отведенное время (${levels[currentLevel].timeLimit} секунд).`);
+            restartGame();
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            finalMoves.textContent = moves;
+            finalTime.textContent = totalTime;
+            finalLevel.textContent = levels[currentLevel].name;
+
+            let rating = '';
+            const levelConfig = levels[currentLevel];
+            const maxMoves = levelConfig.pairs * 3;
+
+            if (moves <= levelConfig.pairs) {
+                rating = '⭐⭐⭐ Идеальный результат!';
+            } else if (moves <= maxMoves) {
+                rating = '⭐⭐ Отличная игра!';
+            } else {
+                rating = '⭐ Хорошая попытка!';
+            }
+
+            finalRating.textContent = rating;
+
+            let reward = levels[currentLevel].reward;
+            if (cheatMode) {
+                reward *= 2;
+                rewardAmount.textContent = reward + ' (x2)';
+            } else {
+                rewardAmount.textContent = reward;
+            }
+
+            const newDiamonds = addDiamonds(reward);
+
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                const gameResult = {
+                    level: currentLevel,
+                    moves: moves,
+                    time: totalTime,
+                    reward: reward,
+                    diamonds: newDiamonds,
+                    date: new Date().toLocaleString(),
+                    rating: rating,
+                    cheatMode: cheatMode,
+                    infiniteBoosters: infiniteBoosters
+                };
+
+                let gameHistory = JSON.parse(localStorage.getItem('gameHistory')) || {};
+                if (!gameHistory[user.email]) {
+                    gameHistory[user.email] = [];
+                }
+                gameHistory[user.email].push(gameResult);
+                localStorage.setItem('gameHistory', JSON.stringify(gameHistory));
+            }
+
+            setTimeout(() => {
+                winMessage.style.display = 'block';
+            }, 1000);
+        }
+
+        function restartGame() {
+            initGame();
+        }
+
+        function closeWinMessage() {
+            winMessage.style.display = 'none';
+            initGame();
+        }
+
+        function goBack() {
+            document.body.classList.remove('game-page');
+            document.body.classList.remove('boosters-page');
+            document.body.classList.remove('admin-page');
+            document.body.classList.remove('library-page');
+            gameContainer.style.display = 'none';
+            boostersContainer.style.display = 'none';
+            adminContainer.style.display = 'none';
+            libraryContainer.style.display = 'none';
+            mainContainer.style.display = 'block';
+            clearInterval(timerInterval);
+        }
+
+        function initializeLibrary() {
+            bookShelves = {};
+            books.forEach(book => {
+                if (!bookShelves[book.shelf]) {
+                    bookShelves[book.shelf] = [];
+                }
+                bookShelves[book.shelf].push(book);
+            });
+        }
+
+        function updateLibrary() {
+            libraryShelves.innerHTML = '';
+            
+            for (const [shelfName, shelfBooks] of Object.entries(bookShelves)) {
+                const shelfElement = document.createElement('div');
+                shelfElement.className = 'shelf';
+                
+                const shelfTitle = document.createElement('div');
+                shelfTitle.className = 'shelf-title';
+                shelfTitle.textContent = shelfName;
+                shelfElement.appendChild(shelfTitle);
+                
+                const booksContainer = document.createElement('div');
+                booksContainer.className = 'books-container';
+                
+                shelfBooks.forEach(book => {
+                    const isPurchased = purchasedBooks.includes(book.id);
+                    const bookElement = document.createElement('div');
+                    bookElement.className = `book ${isPurchased ? 'purchased' : 'locked'}`;
+                    bookElement.dataset.bookId = book.id;
+                    
+                    if (!isPurchased) {
+                        bookElement.onclick = () => purchaseBook(book);
+                    }
+                    
+                    bookElement.innerHTML = `
+                        <div class="book-spine"></div>
+                        <div class="book-icon">${book.icon}</div>
+                        <div class="book-title">${book.title}</div>
+                        ${!isPurchased ? `<div class="book-price">💎 ${book.price}</div>` : ''}
+                        <div class="book-badge">${book.id}</div>
+                    `;
+                    
+                    booksContainer.appendChild(bookElement);
+                });
+                
+                shelfElement.appendChild(booksContainer);
+                libraryShelves.appendChild(shelfElement);
+            }
+            
+            updateLibraryStats();
+        }
+
+        function purchaseBook(book) {
+            if (diamonds < book.price) {
+                alert(`Недостаточно алмазов! Нужно ${book.price}💎, у вас ${diamonds}💎`);
+                return;
+            }
+
+            if (!confirm(`Купить книгу "${book.title}" за ${book.price} алмазов?`)) {
+                return;
+            }
+
+            diamonds -= book.price;
+            purchasedBooks.push(book.id);
+            
+            savePlayerData();
+            saveBooks();
+            updateDiamondsDisplay();
+            updateLibrary();
+            updateAdminStats();
+            
+            const bookElement = document.querySelector(`.book[data-book-id="${book.id}"]`);
+            if (bookElement) {
+                bookElement.classList.add('book-purchased-animation');
+                setTimeout(() => {
+                    bookElement.classList.remove('book-purchased-animation');
+                }, 500);
+            }
+            
+            showBookMessage(book);
+        }
+
+        function showBookMessage(book) {
+            bookMessageTitle.textContent = '📖 Книга куплена!';
+            bookMessageIcon.textContent = book.icon;
+            bookMessageText.innerHTML = `
+                Поздравляем!<br>
+                Вы приобрели книгу:<br>
+                <strong>"${book.title}"</strong><br><br>
+                Теперь она доступна в вашей коллекции!
+            `;
+            bookMessage.style.display = 'block';
+        }
+
+        function closeBookMessage() {
+            bookMessage.style.display = 'none';
+        }
+
+        function updateLibraryStats() {
+            const totalBooks = books.length;
+            const purchasedCount = purchasedBooks.length;
+            const lockedCount = totalBooks - purchasedCount;
+            
+            totalBooksCount.textContent = `${purchasedCount}/${totalBooks}`;
+            purchasedBooksCount.textContent = purchasedCount;
+            lockedBooksCount.textContent = lockedCount;
+            
+            adminBooks.textContent = `${purchasedCount}/${totalBooks}`;
+        }
+
+        function addAllBooks() {
+            if (!isAdmin) {
+                alert('Доступ только для администраторов!');
+                return;
+            }
+            
+            const allBookIds = books.map(book => book.id);
+            purchasedBooks = [...new Set([...purchasedBooks, ...allBookIds])];
+            
+            saveBooks();
+            updateLibrary();
+            updateLibraryStats();
+            alert('✅ Все книги добавлены в вашу коллекцию!');
+        }
+
+        function resetBooks() {
+            if (!isAdmin) {
+                alert('Доступ только для администраторов!');
+                return;
+            }
+            
+            if (confirm('Вы уверены, что хотите сбросить коллекцию книг?')) {
+                purchasedBooks = [];
+                saveBooks();
+                updateLibrary();
+                updateLibraryStats();
+                alert('✅ Коллекция книг сброшена!');
+            }
+        }
+
+        function addAdminDiamonds(amount) {
+            if (!isAdmin) {
+                alert('Доступ только для администраторов!');
+                return;
+            }
+            
+            diamonds += amount;
+            updateDiamondsDisplay();
+            updateAdminStats();
+            savePlayerData();
+            alert(`✅ Добавлено ${amount} алмазов!`);
+        }
+
+        function addAdminBoosters(amount) {
+            if (!isAdmin) {
+                alert('Доступ только для администраторов!');
+                return;
+            }
+            
+            boosters.hammer += amount;
+            boosters.timeFreeze += amount;
+            saveBoosters();
+            updateAbilityButtons();
+            updateAdminStats();
+            alert(`✅ Добавлено по ${amount} бустеров каждого типа!`);
+        }
+
+        function activateInfiniteBoosters() {
+            if (!isAdmin) {
+                alert('Доступ только для администраторов!');
+                return;
+            }
+            
+            infiniteBoosters = true;
+            saveAdminSettings();
+            updateAbilityButtons();
+            updateBoostersList();
+            updateAdminStats();
+            alert('✅ Бесконечные бустеры активированы! Бустеры больше не будут тратиться.');
+        }
+
+        function toggleCheatMode() {
+            if (!isAdmin) {
+                alert('Доступ только для администраторов!');
+                return;
+            }
+            
+            cheatMode = !cheatMode;
+            saveAdminSettings();
+            updateAdminStats();
+            alert(cheatMode ? '✅ Режим читов активирован! Отключено ограничение по времени, удвоены награды.' : '✅ Режим читов деактивирован.');
+        }
+
+        function resetGameData() {
+            if (!isAdmin) {
+                alert('Доступ только для администраторов!');
+                return;
+            }
+            
+            if (confirm('Вы уверены, что хотите сбросить ВСЕ данные? Это действие нельзя отменить!')) {
+                localStorage.clear();
+                diamonds = 0;
+                boosters = { hammer: 0, timeFreeze: 0 };
+                purchasedBooks = [];
+                infiniteBoosters = false;
+                cheatMode = false;
+                updateDiamondsDisplay();
+                updateAbilityButtons();
+                updateAdminStats();
+                updateBoostersList();
+                updateLibrary();
+                alert('✅ Все данные сброшены!');
+            }
+        }
+
+        function exportGameData() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                alert('❌ Нет данных для экспорта!');
+                return;
+            }
+
+            const user = JSON.parse(currentUser);
+            const playerData = JSON.parse(localStorage.getItem('playerData')) || {};
+            const gameHistory = JSON.parse(localStorage.getItem('gameHistory')) || {};
+            const playerBoosters = JSON.parse(localStorage.getItem('playerBoosters')) || {};
+
+            const exportData = {
+                user: user,
+                diamonds: diamonds,
+                boosters: boosters,
+                purchasedBooks: purchasedBooks,
+                playerData: playerData[user.email] || {},
+                gameHistory: gameHistory[user.email] || [],
+                settings: {
+                    infiniteBoosters: infiniteBoosters,
+                    cheatMode: cheatMode
+                }
+            };
+
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `game_data_${user.username}_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            alert('✅ Данные экспортированы!');
+        }
+
+        function updateAdminStats() {
+            adminDiamonds.textContent = diamonds;
+            adminHammers.textContent = infiniteBoosters ? '∞' : boosters.hammer;
+            adminFreezes.textContent = infiniteBoosters ? '∞' : boosters.timeFreeze;
+            adminBooks.textContent = `${purchasedBooks.length}/${books.length}`;
+        }
+
+        function openRegisterModal() {
+            registerModal.style.display = 'block';
+        }
+
+        function openLoginModal() {
+            loginModal.style.display = 'block';
+        }
+
+        function closeRegisterModal() {
+            registerModal.style.display = 'none';
+            registerSuccess.style.display = 'none';
+            registerForm.reset();
+        }
+
+        function closeLoginModal() {
+            loginModal.style.display = 'none';
+            loginSuccess.style.display = 'none';
+            loginForm.reset();
+        }
+
+        function switchToLogin() {
+            closeRegisterModal();
+            openLoginModal();
+        }
+
+        function switchToRegister() {
+            closeLoginModal();
+            openRegisterModal();
+        }
+
+        function showUserInfo(username) {
+            authButtons.style.display = 'none';
+            userInfo.style.display = 'block';
+            userName.textContent = username;
+            updateDiamondsDisplay();
+        }
+
+        function hideUserInfo() {
+            authButtons.style.display = 'flex';
+            userInfo.style.display = 'none';
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            hideUserInfo();
+            diamonds = 0;
+            boosters = { hammer: 0, timeFreeze: 0 };
+            purchasedBooks = [];
+            infiniteBoosters = false;
+            cheatMode = false;
+            isAdmin = false;
+            specialUserBadge.style.display = 'none';
+            adminPanelBtn.style.display = 'none';
+            saveBoosters();
+            saveBooks();
+            saveAdminSettings();
+            updateDiamondsDisplay();
+            updateAbilityButtons();
+            updateLibrary();
+            alert('Вы успешно вышли из системы!');
+        }
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Пароли не совпадают!');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Пароль должен содержать минимум 6 символов!');
+                return;
+            }
+
+            const user = {
+                username: username,
+                email: email,
+                password: password
+            };
+
+            localStorage.setItem('currentUser', JSON.stringify(user));
+
+            if (email === ADMIN_EMAIL) {
+                isAdmin = true;
+                specialUserBadge.style.display = 'inline-block';
+                adminPanelBtn.style.display = 'block';
+                
+                diamonds = 1000;
+                boosters = { hammer: 50, timeFreeze: 50 };
+                purchasedBooks = books.map(book => book.id);
+                infiniteBoosters = true;
+                cheatMode = true;
+                saveBooks();
+                saveAdminSettings();
+            } else {
+                diamonds = 50;
+                boosters = { hammer: 5, timeFreeze: 3 };
+                purchasedBooks = [];
+            }
+            
+            savePlayerData();
+            saveBoosters();
+            saveBooks();
+
+            registerSuccess.style.display = 'block';
+
+            setTimeout(() => {
+                closeRegisterModal();
+                showUserInfo(username);
+                
+                if (email === ADMIN_EMAIL) {
+                    alert(`👑 Добро пожаловать, АДМИНИСТРАТОР ${username}!\n\nВы получили:\n💎 1000 алмазов\n📦 50 бустеров каждого типа\n📖 Все 12 книг в библиотеке\n∞ Бесконечные бустеры\n🎭 Режим читов активирован\n\nДоступна админ-панель!`);
+                } else {
+                    alert(`Добро пожаловать, ${username}!\n\nВы получили:\n💎 50 алмазов\n📦 5 молотков и 3 заморозки\n📚 Пустая библиотека (начните собирать книги!)\n\nУдачи в игре!`);
+                }
+            }, 2000);
+        });
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                alert('Пожалуйста, заполните все поля!');
+                return;
+            }
+
+            const user = {
+                username: email.split('@')[0],
+                email: email,
+                password: password
+            };
+
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            
+            if (email === ADMIN_EMAIL) {
+                isAdmin = true;
+                specialUserBadge.style.display = 'inline-block';
+                adminPanelBtn.style.display = 'block';
+            }
+
+            loadPlayerData();
+
+            loginSuccess.style.display = 'block';
+
+            setTimeout(() => {
+                closeLoginModal();
+                showUserInfo(user.username);
+                
+                if (email === ADMIN_EMAIL) {
+                    alert(`👑 Вход выполнен успешно! Добро пожаловать обратно, АДМИНИСТРАТОР!\n\nВаши алмазы: ${diamonds}💎\nБустеры: ${infiniteBoosters ? '∞' : boosters.hammer}🔨 ${infiniteBoosters ? '∞' : boosters.timeFreeze}⏱️\nКниги: ${purchasedBooks.length}/12📚\n\nРежим читов: ${cheatMode ? 'ВКЛ' : 'ВЫКЛ'}`);
+                } else {
+                    alert(`Вход выполнен успешно! Добро пожаловать обратно!\nВаши алмазы: ${diamonds}💎\nВаши книги: ${purchasedBooks.length}/12📚`);
+                }
+            }, 2000);
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target === registerModal) {
+                closeRegisterModal();
+            }
+            if (e.target === loginModal) {
+                closeLoginModal();
+            }
+            if (e.target === winMessage) {
+                closeWinMessage();
+            }
+            if (e.target === boosterMessage) {
+                closeBoosterMessage();
+            }
+            if (e.target === bookMessage) {
+                closeBookMessage();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn, .auth-btn, .logout-btn, .control-btn, .close-message, .ability-btn, .admin-control-btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    if (!this.disabled) {
+                        this.style.transform = 'translateY(-2px)';
+                    }
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+
+        initGame();
+        updateDiamondsDisplay();
+        updateAbilityButtons();
+        updateLibrary();
+    </script>
+</body>
+</html>
